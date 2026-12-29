@@ -72,6 +72,8 @@ const afficher = () => {
   montrer('actualites', ACTUALITES.length || offres);
   montrer('col-agenda', ACTUALITES.length); montrer('col-offres', offres);
 
+  const contact = !!(LABO.email || LABO.telephone || brut(LABO.adresse) || LABO.liens.length);
+  montrer('contact', contact); $('vers-contact').hidden = !contact;
   $('coordonnees').innerHTML = [
     [mot('Écrire', 'Write'), LABO.email && `<a href="mailto:${esc(LABO.email)}">${esc(LABO.email)}</a>`],
     [mot('Téléphoner', 'Call'), LABO.telephone && `<a href="tel:${esc(LABO.telephone.replace(/\s/g, ''))}">${esc(LABO.telephone)}</a>`],

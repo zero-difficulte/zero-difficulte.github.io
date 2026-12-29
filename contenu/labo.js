@@ -1,8 +1,8 @@
 // Informations générales du laboratoire.
 // Les textes s'écrivent en deux langues : { fr: "...", en: "..." }
 window.LABO = {
-  // Mettre false une fois les exemples remplacés : le bandeau « Maquette » disparaît.
-  maquette: true,
+  // Mettre true pour afficher un bandeau « Maquette » en haut du site.
+  maquette: false,
 
   langueParDefaut: "fr", // "fr" ou "en"
 
@@ -26,12 +26,13 @@ window.LABO = {
     en: "We meet at weekends to present and discuss topics from our fields: modelling, statistics, finance and artificial intelligence.",
   },
 
-  // Laisser "" pour masquer une ligne.
-  email: "contact@example.org",
+  // Coordonnées à compléter. Une ligne laissée à "" est masquée ;
+  // si tout est vide, la rubrique Contact et ses liens le sont aussi. "\n" : retour à la ligne.
+  email: "",
   telephone: "",
   adresse: {
-    fr: "Nom de l'institution\nAdresse, ville, pays",
-    en: "Name of the institution\nAddress, city, country",
+    fr: "",
+    en: "",
   },
   liens: [
     // { nom: "GitHub", url: "https://github.com/..." },

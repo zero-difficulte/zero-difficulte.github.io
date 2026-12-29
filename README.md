@@ -18,7 +18,7 @@ Projets, publications, actualités et offres restent masqués tant que leur list
 Pour ajouter un élément, copiez un bloc `{ ... },` existant et modifiez-le.
 Si une partie du site reste vide après une modification, il manque souvent une virgule ou un guillemet.
 
-Une fois les exemples remplacés, mettez `maquette: false` dans `contenu/labo.js`.
+L'e-mail et l'adresse se renseignent dans `contenu/labo.js` ; la rubrique Contact s'affiche dès que l'un d'eux est rempli.
 
 Le logo se trouve dans `images/` (`logo.png`, `embleme.png`, `favicon.png`).
 Les couleurs se règlent en haut de `css/style.css`.

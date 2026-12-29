@@ -7,7 +7,7 @@ window.EQUIPE = [
   {
     groupe: { fr: "Membres", en: "Members" },
     membres: [
-      { nom: "Aamadou Ball" },
+      { nom: "Amadou Ball" },
       { nom: "Albert Ntumba" },
       { nom: "Birama Sarr" },
       { nom: "Abdoulaye Diallo" },

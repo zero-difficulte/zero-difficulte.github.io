@@ -1,0 +1,79 @@
+:root{color-scheme:light;
+  --fond:#fff;--encre:#04135c;--doux:#46527f;
+  --ciel:#fff;--creux:#fff;--trait:#04135c33;
+  --nuit:#fff;--clair:#04135c;--soleil:#ffd36b;--bleu:#1d5aff;--lien:#1d4fe0;--champ:#fff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;scroll-behavior:smooth}
+html[lang=fr] body [lang=en],html[lang=en] body [lang=fr]{display:none}
+[hidden]{display:none!important}
+body{margin:0;background:var(--fond);color:var(--encre);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.an{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:600;letter-spacing:-.01em;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,4.6vw,52px);line-height:1.05}h2{font-size:clamp(32px,4vw,44px)}h3{font-size:21px;line-height:1.25}
+p{margin:0;max-width:68ch}a{color:var(--lien);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--bleu);outline-offset:3px}
+button,input,select{font:inherit;min-height:44px}button{cursor:pointer}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:8px;z-index:9;background:#fff;color:#04135c;padding:10px}
+#exemple{border-bottom:1px solid var(--trait);max-width:none;background:var(--ciel);padding:7px max(5vw,16px);font-size:14px}
+header,#accueil,.bande,footer{padding-inline:max(5vw,16px,calc((100vw - 1240px)/2))}
+
+header{background:#fff;color:#04135c}
+#accueil,.nuit{background:var(--nuit);color:var(--clair)}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:0 24px;padding-block:12px}
+header a{color:inherit;text-decoration:none;padding-block:10px}header nav a:hover{text-decoration:underline}
+#marque{font:700 21px/1.2 "Space Grotesk",system-ui,sans-serif;margin-right:auto;display:flex;align-items:center;gap:10px;padding:0!important}
+nav{display:flex;flex-wrap:wrap;gap:0 20px}
+#marque img{height:52px;width:auto}
+header button,#relancer{background:none;border:1px solid;color:inherit;border-radius:4px;padding:0 14px}
+header button:hover,#relancer:hover{background:var(--soleil)}
+
+#accueil{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px;align-items:center;padding-block:24px 48px;padding-right:0}
+.intro p{font-size:19px;margin-top:20px}.intro #domaine{font:600 23px/1.3 "Space Grotesk",system-ui,sans-serif;color:var(--bleu);text-wrap:balance}.actions{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}
+.actions a{color:inherit;padding-block:10px}.actions .bouton{background:var(--soleil);color:#04135c;font-weight:600;padding:10px 20px;border-radius:4px;text-decoration:none}
+figure{margin:0}#brownien{display:block;width:100%;height:clamp(300px,44vw,540px)}
+figcaption{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;font-size:15px;padding-right:max(5vw,16px)}figcaption>span{flex:1 1 260px;max-width:52ch}
+
+.bande:not(.soleil){border-top:1px solid var(--trait)}.bande{padding-block:clamp(48px,6vw,84px)}.ciel{background:var(--ciel)}.creux{background:var(--creux)}
+.titre{font-size:28px;margin-top:56px}
+#axes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px clamp(28px,5vw,72px);margin-top:36px}
+.formule{font-family:"STIX Two Text",Georgia,serif;font-style:italic;font-weight:500;font-size:clamp(22px,2.7vw,32px);line-height:1.4;margin-bottom:10px}
+.formule sub,.formule sup{font-size:.62em;line-height:0}
+#axes p:last-child{margin-top:8px}
+.ligne{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:4px 32px;padding-block:20px;border-top:1px solid var(--trait)}
+.ligne:first-child{margin-top:20px}.ligne p{margin-top:6px}.meta{color:var(--doux);font-size:15px}
+.nuit .meta{color:var(--doux)}.nuit a{color:inherit}.nuit{--trait:#04135c33}
+
+.groupe{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:20px 32px;margin-top:40px}
+.gens{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr));gap:28px 24px}
+.gens article:not(:has(p)){align-items:center}
+.gens article{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px}
+.portrait{border:1.5px solid var(--bleu);width:64px;height:64px;border-radius:50%;object-fit:cover;background:var(--ciel);display:grid;place-items:center;font:600 20px "Space Grotesk",system-ui,sans-serif}
+.gens h4{margin:0;font-size:17px;line-height:1.3}.gens p{font-size:15px;line-height:1.4;margin-top:3px}
+.liens{display:flex;flex-wrap:wrap;gap:0 14px}.liens a{padding-block:6px}
+
+.filtres{display:flex;flex-wrap:wrap;gap:14px 18px;align-items:end;margin-top:28px}
+label{display:grid;gap:4px;font-size:15px;flex:0 1 220px}label:first-child{flex:1 1 260px}
+input,select{width:100%;font-size:16px;padding:0 12px;border:1px solid var(--doux);border-radius:4px;background:var(--champ);color:var(--encre)}
+#compte{padding-block:10px;font-size:15px;color:var(--doux)}
+.annee{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:0 32px;margin-top:32px}.an{font-size:44px;padding-top:14px}
+.annee article{border-top:1px solid var(--trait);padding-block:18px}.vide{margin-top:32px}
+
+.nuit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px clamp(28px,6vw,88px)}
+.nuit .ligne{grid-template-columns:minmax(0,1fr)}
+#rythme h3{font-size:clamp(23px,2.6vw,30px)}#rythme .ligne{padding-block:26px}#rythme .meta{font-size:17px;padding-top:4px}
+.limite{color:var(--bleu);font-weight:600}
+
+.soleil{background:var(--soleil);color:#04135c}.soleil a{color:inherit;font-weight:600}
+#coordonnees{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:24px 40px;margin-top:24px;font-size:19px}
+#coordonnees p{white-space:pre-line;overflow-wrap:anywhere}.soleil h3{margin-bottom:6px}
+footer{background:#fff;color:#04135c;padding-block:32px;font-size:15px;display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between}footer img{width:200px;height:auto}
+
+@media(max-width:860px){
+  #accueil{grid-template-columns:minmax(0,1fr);padding-right:0}.intro{padding-right:max(5vw,16px)}
+  .nuit{grid-template-columns:minmax(0,1fr)}
+  header nav{order:3;width:100%}
+}
+@media(max-width:600px){
+  #axes,.ligne,.groupe,.annee{grid-template-columns:minmax(0,1fr)}.annee .an{padding-bottom:12px}
+  nav{gap:0 16px;font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

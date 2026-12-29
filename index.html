@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Laboratoire Zéro Difficulté</title>
+<meta name="claude:search" content="Site web bilingue français et anglais du laboratoire Zéro Difficulté : sciences mathématiques, données, finance et IA. On y découvre ses activités du week-end, ses domaines et ses membres. Fond blanc, textes bleus et touches de jaune, logo de l'Afrique en réseau, avec une simulation de mouvement brownien. Research lab website, academic group homepage.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Zéro Difficulté, laboratoire de recherche en sciences mathématiques, données, finance et intelligence artificielle.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@1,500&family=Space+Grotesk:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#contenu"><span lang="fr">Aller au contenu</span><span lang="en">Skip to content</span></a>
+<p id="exemple" hidden><span lang="fr">Maquette : l'e-mail et l'adresse sont à compléter.</span><span lang="en">Draft: the email and address are still to be filled in.</span></p>
+
+<header>
+  <a id="marque" href="#accueil"><img src="images/embleme.png" alt="" width="71" height="60"><span id="sigle"></span></a>
+  <nav aria-label="Navigation">
+    <a href="#activites"><span lang="fr">Activités</span><span lang="en">Activities</span></a>
+    <a href="#recherche"><span lang="fr">Domaines</span><span lang="en">Fields</span></a>
+    <a href="#equipe"><span lang="fr">Équipe</span><span lang="en">People</span></a>
+    <a href="#publications">Publications</a>
+    <a href="#actualites"><span lang="fr">Actualités</span><span lang="en">News</span></a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <button id="langue" type="button"></button>
+</header>
+
+<main id="contenu">
+<section id="accueil">
+  <div class="intro">
+    <h1 id="nom"></h1>
+    <p id="domaine"></p>
+    <p id="presentation"></p>
+    <p class="actions">
+      <a class="bouton" href="#activites"><span lang="fr">Nos activités</span><span lang="en">Our activities</span></a>
+      <a href="#contact"><span lang="fr">Nous contacter</span><span lang="en">Contact us</span></a>
+    </p>
+  </div>
+  <figure>
+    <svg id="brownien" role="img" aria-label="Mouvement brownien / Brownian motion"></svg>
+    <figcaption>
+      <span lang="fr">80 trajectoires browniennes simulées. À droite, la répartition des arrivées et la loi normale attendue.</span>
+      <span lang="en">80 simulated Brownian paths. On the right, where they end and the normal law they should follow.</span>
+      <button id="relancer" type="button"><span lang="fr">Relancer la simulation</span><span lang="en">Run it again</span></button>
+    </figcaption>
+  </figure>
+</section>
+
+<section id="activites" class="bande">
+  <h2><span lang="fr">Activités</span><span lang="en">Activities</span></h2>
+  <div id="rythme"></div>
+</section>
+
+<section id="recherche" class="bande ciel">
+  <h2><span lang="fr">Nos domaines</span><span lang="en">Our fields</span></h2>
+  <div id="axes"></div>
+  <h3 class="titre" id="titre-projets"><span lang="fr">Projets</span><span lang="en">Projects</span></h3>
+  <div id="projets"></div>
+</section>
+
+<section id="equipe" class="bande">
+  <h2><span lang="fr">Équipe</span><span lang="en">People</span></h2>
+  <div id="membres"></div>
+</section>
+
+<section id="publications" class="bande creux">
+  <h2>Publications</h2>
+  <div class="filtres">
+    <label for="q"><span lang="fr">Rechercher</span><span lang="en">Search</span><input id="q" type="search" autocomplete="off"></label>
+    <label for="annee"><span lang="fr">Année</span><span lang="en">Year</span><select id="annee"></select></label>
+    <label for="axe"><span lang="fr">Axe</span><span lang="en">Area</span><select id="axe"></select></label>
+    <p id="compte" role="status"></p>
+  </div>
+  <div id="liste"></div>
+</section>
+
+<section id="actualites" class="bande nuit">
+  <div id="col-agenda">
+    <h2><span lang="fr">Actualités</span><span lang="en">News</span></h2>
+    <div id="agenda"></div>
+  </div>
+  <div id="col-offres">
+    <h2><span lang="fr">Offres ouvertes</span><span lang="en">Open positions</span></h2>
+    <div id="offres"></div>
+  </div>
+</section>
+
+<section id="contact" class="bande soleil">
+  <h2>Contact</h2>
+  <div id="coordonnees"></div>
+</section>
+</main>
+<footer><img src="images/logo.png" alt="Zéro Difficulté, laboratoire" width="220" height="210"><p id="pied"></p></footer>
+
+<!-- Le contenu à modifier se trouve dans le dossier contenu/ -->
+<script src="contenu/labo.js"></script>
+<script src="contenu/activites.js"></script>
+<script src="contenu/recherche.js"></script>
+<script src="contenu/equipe.js"></script>
+<script src="contenu/publications.js"></script>
+<script src="contenu/actualites.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>

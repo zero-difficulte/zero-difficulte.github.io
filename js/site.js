@@ -17,6 +17,28 @@ const liens = l => l?.length ? `<p class="liens">${l.map(x => `<a href="${url(x.
 const titre = x => x.url ? `<a href="${url(x.url)}">${t(x.titre)}</a>` : t(x.titre);
 const initiales = n => n.split(/\s+/).map(m => m[0]).slice(0, 2).join('').toUpperCase();
 
+// Adresse du lecteur intégré pour un lien YouTube ou Google Drive, sinon ''.
+const lecteur = u => {
+  let m = /(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|live\/|embed\/|shorts\/))([\w-]{11})/.exec(u || '');
+  if (m) return 'https://www.youtube-nocookie.com/embed/' + m[1];
+  m = /drive\.google\.com\/(?:file\/d\/|open\?id=)([\w-]+)/.exec(u || '');
+  return m ? 'https://drive.google.com/file/d/' + m[1] + '/preview' : '';
+};
+const rencontres = auj => {
+  const venir = r => jour(r.date) >= auj;
+  const l = [...RENCONTRES].sort((a, b) => venir(b) - venir(a) || (venir(a) ? a.date.localeCompare(b.date) : b.date.localeCompare(a.date)));
+  $('seances').innerHTML = l.map(r => {
+    const v = venir(r), lect = lecteur(r.video), ls = [
+      v && r.meet && [mot('Rejoindre sur Google Meet', 'Join on Google Meet'), r.meet],
+      r.video && [lect ? mot('Ouvrir la vidéo dans un nouvel onglet', 'Open the video in a new tab') : mot("Voir l'enregistrement", 'Watch the recording'), r.video],
+      r.diapos && [mot('Diapositives', 'Slides'), r.diapos]].filter(Boolean);
+    return `<article class="ligne"><div class="meta">${v ? `<strong>${mot('À venir', 'Upcoming')}</strong><br>` : ''}${esc(date(r.date))}${r.heure ? '<br>' + t(r.heure) : ''}</div>
+      <div><h3>${t(r.titre)}</h3>${r.intervenant ? `<p class="meta">${mot('Présenté par ', 'Presented by ')}${esc(r.intervenant)}</p>` : ''}${r.texte ? `<p>${t(r.texte)}</p>` : ''}
+      ${lect ? `<button class="lire" type="button" data-src="${esc(lect)}" data-titre="${t(r.titre)}">${mot('Regarder la vidéo ici', 'Watch the video here')}</button>` : ''}
+      ${ls.length ? `<p class="liens">${ls.map(([n, u]) => `<a href="${url(u)}" target="_blank" rel="noopener">${n}</a>`).join('')}</p>` : ''}</div></article>`;
+  }).join('') || `<p class="vide">${mot('Les comptes rendus de nos premières présentations seront publiés ici.', 'Our first presentations will be posted here.')}</p>`;
+};
+
 const publications = () => {
   const norme = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   const q = norme($('q').value.trim()), an = $('annee').value, ax = $('axe').value;
@@ -58,6 +80,7 @@ const afficher = () => {
   publications();
 
   const auj = new Date(); auj.setHours(0, 0, 0, 0);
+  rencontres(auj);
   $('agenda').innerHTML = [...ACTUALITES].sort((a, b) => b.date.localeCompare(a.date)).map(n =>
     `<article class="ligne"><div class="meta">${jour(n.date) >= auj ? mot('À venir : ', 'Upcoming: ') : ''}${esc(date(n.date))}</div><div><h3>${titre(n)}</h3><p>${t(n.texte)}</p></div></article>`).join('');
   $('offres').innerHTML = OFFRES.filter(o => !o.limite || jour(o.limite) >= auj).map(o =>
@@ -114,6 +137,13 @@ function dessiner() {
 
 $('langue').onclick = () => { langue = mot('en', 'fr'); try { localStorage.setItem('langue', langue); } catch {} afficher(); };
 $('relancer').onclick = () => { simuler(); dessiner(); };
+// La vidéo ne se charge qu'au clic : la page reste légère.
+$('seances').onclick = e => {
+  const b = e.target.closest('.lire'); if (!b) return;
+  const f = document.createElement('iframe');
+  f.src = b.dataset.src; f.title = b.dataset.titre; f.allow = 'fullscreen; encrypted-media; picture-in-picture'; f.allowFullscreen = true;
+  b.replaceWith(f); f.focus();
+};
 $('q').oninput = $('annee').onchange = $('axe').onchange = publications;
 simuler();
 afficher();

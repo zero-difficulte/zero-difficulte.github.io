@@ -9,6 +9,7 @@ Pour le voir sur votre ordinateur, ouvrez `index.html` dans un navigateur.
 |---|---|
 | `contenu/labo.js` | Nom, présentation, coordonnées, bandeau « Maquette » |
 | `contenu/activites.js` | Activités (présentations, réunions, consultance) |
+| `contenu/rencontres.js` | Rencontres Google Meet : dates, vidéos, diapositives |
 | `contenu/recherche.js` | Domaines et projets |
 | `contenu/equipe.js` | Membres (photos dans `images/`) |
 | `contenu/publications.js` | Publications |

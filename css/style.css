@@ -60,6 +60,9 @@ input,select{width:100%;font-size:16px;padding:0 12px;border:1px solid var(--dou
 .nuit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px clamp(28px,6vw,88px)}
 .nuit .ligne{grid-template-columns:minmax(0,1fr)}
 #rythme h3{font-size:clamp(23px,2.6vw,30px)}#rythme .ligne{padding-block:26px}#rythme .meta{font-size:17px;padding-top:4px}
+.chapeau{margin-top:14px;font-size:19px}#seances strong{color:var(--bleu)}
+.lire{margin-top:14px;padding:0 18px;background:var(--soleil);color:var(--encre);border:0;border-radius:4px;font-weight:600}
+iframe{display:block;width:100%;max-width:760px;aspect-ratio:16/9;border:0;margin-top:14px;background:var(--encre)}
 .limite{color:var(--bleu);font-weight:600}
 
 .soleil{background:var(--soleil);color:#04135c}.soleil a{color:inherit;font-weight:600}

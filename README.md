@@ -29,5 +29,5 @@ Les couleurs se règlent en haut de `css/style.css`.
 2. Dans le dépôt : **Settings > Pages**.
 3. Source : **Deploy from a branch**, branche `main`, dossier `/ (root)`, puis **Save**.
 
-Le site paraît à l'adresse `https://walydia.github.io/zero-difficulte/`. Chaque modification sur `main` le met à jour.
+Le site paraît à l'adresse `https://zero-difficulte.github.io/`. Chaque modification sur `main` le met à jour.
 Avec un compte GitHub gratuit, le dépôt doit être public.
